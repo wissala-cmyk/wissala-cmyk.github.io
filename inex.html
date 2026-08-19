@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom Instructions - الأوامر المدرسية 🏫</title>
+    <style>
+        :root {
+            --primary: #FF5722;
+            --secondary: #4CAF50;
+            --accent: #FFEB3B;
+            --blue: #2196F3;
+            --purple: #9C27B0;
+            --dark: #2C3E50;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FFF8E7;
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 950px;
+        }
+
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            margin-top: 0;
+            font-size: 2.2em;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 15px;
+        }
+
+        .sub-title {
+            text-align: center;
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            border: 2px solid #FFE082;
+            background: #FFFDE7;
+            border-radius: 15px;
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .icon {
+            font-size: 50px;
+            line-height: 1;
+            margin-bottom: 8px;
+            user-select: none;
+        }
+
+        .word-en {
+            font-size: 1.15em;
+            font-weight: bold;
+            direction: ltr;
+            margin: 3px 0;
+            color: var(--dark);
+            text-transform: capitalize;
+        }
+
+        .arabic-trans {
+            font-size: 0.85em;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .audio-btn {
+            margin-top: 8px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: background 0.2s;
+        }
+
+        .audio-btn:hover {
+            background: #E64A19;
+        }
+
+        /* Exercise Section */
+        .exercise-section {
+            background: #FAFAFA;
+            border: 2px dashed #CBD5E0;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .exercise-title {
+            color: var(--dark);
+            margin-top: 0;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .instructions {
+            background: #E3F2FD;
+            color: #0D47A1;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* Matching Game */
+        .match-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .match-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .match-item {
+            background: white;
+            border: 2px solid #E2E8F0;
+            padding: 10px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: bold;
+            font-size: 1.05em;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .match-item:hover {
+            border-color: var(--blue);
+            background: #E3F2FD;
+        }
+
+        .match-item.selected {
+            border-color: var(--primary);
+            background: #FCE4EC;
+            box-shadow: 0 0 10px rgba(255, 87, 34, 0.3);
+        }
+
+        .match-item.matched {
+            border-color: var(--secondary);
+            background: #E8F5E9;
+            color: #2E7D32;
+            cursor: default;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Classroom Instructions 🏫</h1>
+        <div class="sub-title">الأوامر والتعليمات المدرسية باللغة الإنجليزية (صوت وصورة)</div>
+
+        <!-- Vocab Cards Section -->
+        <div class="grid">
+            <!-- 1. Show -->
+            <div class="card" onclick="say('Show')">
+                <div class="icon">🖐️</div>
+                <div class="word-en">Show</div>
+                <div class="arabic-trans">أَظْهِر / أَرِني</div>
+                <button class="audio-btn">استماع 🔊</button>
+            </div>
+
+            <!-- 2. Point -->
+            <div class="card" onclick="say('Point')">
+                <div class="icon">👉</div>
+                <div class="word-en">Point</div>
+                <div class="arabic-trans">أَشِرْ</div>
+                <button class="audio-btn">استماع 🔊</button>
+            </div>
+
+            <!-- 3. Listen -->
+            <div class="card" onclick="say('Listen')">
+                <div class="icon">👂</div>
+                <div class="word-en">Listen</div>
+                <div class="arabic-trans">اسْتَمِعْ</div>
+                <button class="audio-btn">استماع 🔊</button>
+            </div>
+
+            <!-- 4. Look -->
+            <div class="card" onclick="say('Look')">
+                <div class="icon">👀</div>
+                <div class="word-en">Look</div>
+                <div class="arabic-trans">انْظُرْ</div>
+                <button class="audio-btn">استماع 🔊</button>
+            </div>
+
+            <!-- 5. Read -->
+            <div class="card" onclick="say('Read')">
+                <div class="icon">📖</div>
+                <div class="word-en">Read</div>
+                <div class="arabic-trans">اقْرَأْ</div>
+                <button class="audio-btn">استماع 🔊</button>
+            </div>
+
+            <!-- 6. Draw -->
+            <div class="card" onclick="say('Draw')">
+                <div class="icon">✏️</div>
+                <div class="word-en">Draw</div>
+                <div class="arabic-trans">ارْسُمْ</div>
+                <button class="audio-btn">استماع 🔊</button>
+            </div>
+
+            <!-- 7. Colour -->
+            <div class="card" onclick="say('Colour')">
+                <div class="icon">🎨</div>
+                <div class="word-en">Colour</div>
+                <div class="arabic-trans">لَوِّنْ</div>
+                <button class="audio-btn">استماع 🔊</button>
+            </div>
+
+            <!-- 8. Write -->
+            <div class="card" onclick="say('Write')">
+                <div class="icon">✍️</div>
+                <div class="word-en">Write</div>
+                <div class="arabic-trans">اكْتُبْ</div>
+                <button class="audio-btn">استماع 🔊</button>
+            </div>
+
+            <!-- 9. Repeat -->
+            <div class="card" onclick="say('Repeat')">
+                <div class="icon">🔁</div>
+                <div class="word-en">Repeat</div>
+                <div class="arabic-trans">كَرِّرْ / أَعِدْ</div>
+                <button class="audio-btn">استماع 🔊</button>
+            </div>
+
+            <!-- 10. Say -->
+            <div class="card" onclick="say('Say')">
+                <div class="icon">🗣️</div>
+                <div class="word-en">Say</div>
+                <div class="arabic-trans">قُلْ / تَكَلَّمْ</div>
+                <button class="audio-btn">استماع 🔊</button>
+            </div>
+
+            <!-- 11. Tick -->
+            <div class="card" onclick="say('Tick')">
+                <div class="icon">✅</div>
+                <div class="word-en">Tick</div>
+                <div class="arabic-trans">ضَعْ عَلَامَة صَحّ</div>
+                <button class="audio-btn">استماع 🔊</button>
+            </div>
+
+            <!-- 12. Cross -->
+            <div class="card" onclick="say('Cross')">
+                <div class="icon">❌</div>
+                <div class="word-en">Cross</div>
+                <div class="arabic-trans">ضَعْ عَلَامَة خَطَأ</div>
+                <button class="audio-btn">استماع 🔊</button>
+            </div>
+
+            <!-- 13. Circle -->
+            <div class="card" onclick="say('Circle')">
+                <div class="icon">⭕</div>
+                <div class="word-en">Circle</div>
+                <div class="arabic-trans">ضَعْ دَائِرَة</div>
+                <button class="audio-btn">استماع 🔊</button>
+            </div>
+
+            <!-- 14. Match -->
+            <div class="card" onclick="say('Match')">
+                <div class="icon">🔗</div>
+                <div class="word-en">Match</div>
+                <div class="arabic-trans">صِلْ / طَابِقْ</div>
+                <button class="audio-btn">استماع 🔊</button>
+            </div>
+        </div>
+
+        <!-- Match Exercise 1: Picture to English Word -->
+        <div class="exercise-section">
+            <h3 class="exercise-title">تمرين التوصيل 1: صل الصورة بالأمر المناسب 🧩</h3>
+            <div class="instructions">اضغط على الصورة في اليمين، ثم اضغط على الكلمة المطابقة لها في اليسار!</div>
+            
+            <div class="match-container" id="match1">
+                <div class="match-column">
+                    <div class="match-item left-item" data-id="listen"><span style="font-size:30px;">👂</span> Listen</div>
+                    <div class="match-item left-item" data-id="read"><span style="font-size:30px;">📖</span> Read</div>
+                    <div class="match-item left-item" data-id="write"><span style="font-size:30px;">✍️</span> Write</div>
+                    <div class="match-item left-item" data-id="colour"><span style="font-size:30px;">🎨</span> Colour</div>
+                    <div class="match-item left-item" data-id="tick"><span style="font-size:30px;">✅</span> Tick</div>
+                </div>
+                <div class="match-column">
+                    <div class="match-item right-item" data-id="write">اكْتُبْ</div>
+                    <div class="match-item right-item" data-id="listen">اسْتَمِعْ</div>
+                    <div class="match-item right-item" data-id="tick">ضَعْ عَلَامَة صَحّ</div>
+                    <div class="match-item right-item" data-id="colour">لَوِّنْ</div>
+                    <div class="match-item right-item" data-id="read">اقْرَأْ</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Match Exercise 2: English Word to Arabic Meaning -->
+        <div class="exercise-section">
+            <h3 class="exercise-title">تمرين التوصيل 2: صل الكلمة بالإنجليزية بمعناها بالعربية 🔗</h3>
+            <div class="instructions">اضغط على الكلمة الإنجليزية ثم اختر معناها الصحيح!</div>
+            
+            <div class="match-container" id="match2">
+                <div class="match-column">
+                    <div class="match-item left-item" data-id="point">Point</div>
+                    <div class="match-item left-item" data-id="circle">Circle</div>
+                    <div class="match-item left-item" data-id="cross">Cross</div>
+                    <div class="match-item left-item" data-id="repeat">Repeat</div>
+                    <div class="match-item left-item" data-id="draw">Draw</div>
+                </div>
+                <div class="match-column">
+                    <div class="match-item right-item" data-id="cross">ضَعْ عَلَامَة خَطَأ</div>
+                    <div class="match-item right-item" data-id="point">أَشِرْ</div>
+                    <div class="match-item right-item" data-id="draw">ارْسُمْ</div>
+                    <div class="match-item right-item" data-id="circle">ضَعْ دَائِرَة</div>
+                    <div class="match-item right-item" data-id="repeat">كَرِّرْ / أَعِدْ</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Speech Synthesis Function
+        function say(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                var msg = new SpeechSynthesisUtterance(text);
+                msg.lang = 'en-US';
+                msg.rate = 0.8;
+                window.speechSynthesis.speak(msg);
+            }
+        }
+
+        // Matching Game Logic
+        function setupMatching(containerId) {
+            const container = document.getElementById(containerId);
+            let selectedLeft = null;
+            let selectedRight = null;
+
+            const leftItems = container.querySelectorAll('.left-item');
+            const rightItems = container.querySelectorAll('.right-item');
+
+            leftItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    if (item.classList.contains('matched')) return;
+                    
+                    leftItems.forEach(i => i.classList.remove('selected'));
+                    item.classList.add('selected');
+                    selectedLeft = item;
+                    
+                    checkMatch();
+                });
+            });
+
+            rightItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    if (item.classList.contains('matched')) return;
+                    
+                    rightItems.forEach(i => i.classList.remove('selected'));
+                    item.classList.add('selected');
+                    selectedRight = item;
+                    
+                    checkMatch();
+                });
+            });
+
+            function checkMatch() {
+                if (selectedLeft && selectedRight) {
+                    const idLeft = selectedLeft.getAttribute('data-id');
+                    const idRight = selectedRight.getAttribute('data-id');
+
+                    if (idLeft === idRight) {
+                        selectedLeft.classList.remove('selected');
+                        selectedRight.classList.remove('selected');
+                        selectedLeft.classList.add('matched');
+                        selectedRight.classList.add('matched');
+                        
+                        say(idLeft);
+                        selectedLeft = null;
+                        selectedRight = null;
+                    } else {
+                        say('Try again');
+                        setTimeout(() => {
+                            if(selectedLeft) selectedLeft.classList.remove('selected');
+                            if(selectedRight) selectedRight.classList.remove('selected');
+                            selectedLeft = null;
+                            selectedRight = null;
+                        }, 500);
+                    }
+                }
+            }
+        }
+
+        setupMatching('match1');
+        setupMatching('match2');
+    </script>
+</body>
+</html>
